@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Links",
+  "description": "The whole links file.",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "description": "The version of this shape.",
+      "type": "integer",
+      "format": "uint32",
+      "const": 1,
+      "minimum": 0
+    },
+    "pieces": {
+      "description": "The studio pieces that have a link, each listed once.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Piece"
+      },
+      "minItems": 1
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "pieces"
+  ],
+  "$defs": {
+    "By": {
+      "description": "By what something passes. `open` where no source names it.",
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "open"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "type": "string",
+              "pattern": "^[^\\s\\x00-\\x1f]([^\\x00-\\x1f]*[^\\s\\x00-\\x1f])?$"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "operation"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "event": {
+              "type": "string",
+              "pattern": "^[^\\s\\x00-\\x1f]([^\\x00-\\x1f]*[^\\s\\x00-\\x1f])?$"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "event"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "standard": {
+              "type": "string",
+              "pattern": "^[^\\s\\x00-\\x1f]([^\\x00-\\x1f]*[^\\s\\x00-\\x1f])?$"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "standard"
+          ]
+        }
+      ]
+    },
+    "Link": {
+      "description": "One link of a piece.",
+      "type": "object",
+      "properties": {
+        "by": {
+          "description": "By what it passes.",
+          "$ref": "#/$defs/By"
+        },
+        "code": {
+          "description": "Where the code is that does it. Given exactly when the state is `built`.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[^\\s\\x00-\\x1f]([^\\x00-\\x1f]*[^\\s\\x00-\\x1f])?$"
+        },
+        "passes": {
+          "description": "What passes.",
+          "type": "string",
+          "pattern": "^[^\\s\\x00-\\x1f]([^\\x00-\\x1f]*[^\\s\\x00-\\x1f])?$"
+        },
+        "source": {
+          "description": "Where the link is written.",
+          "$ref": "#/$defs/Source"
+        },
+        "state": {
+          "$ref": "#/$defs/State"
+        },
+        "to": {
+          "description": "What the piece talks to.",
+          "$ref": "#/$defs/Target"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "to",
+        "passes",
+        "by",
+        "state",
+        "source"
+      ]
+    },
+    "Piece": {
+      "description": "One studio piece and its links.",
+      "type": "object",
+      "properties": {
+        "letter": {
+          "description": "The studio letter: the piece is `cst<letter>`.",
+          "type": "string",
+          "pattern": "^[a-z]$"
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Link"
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "letter",
+        "links"
+      ]
+    },
+    "Source": {
+      "description": "Where a link is written.",
+      "oneOf": [
+        {
+          "description": "The studio family's page.",
+          "type": "string",
+          "const": "cst.md"
+        },
+        {
+          "description": "Section 8 of the design draft.",
+          "type": "string",
+          "const": "design section 8"
+        }
+      ]
+    },
+    "State": {
+      "description": "How far a link is.",
+      "oneOf": [
+        {
+          "description": "Code in a studio piece does it. It says nothing about a deployment.",
+          "type": "string",
+          "const": "built"
+        },
+        {
+          "description": "Written in the family's page.",
+          "type": "string",
+          "const": "designed"
+        },
+        {
+          "description": "Only proposed in a design draft.",
+          "type": "string",
+          "const": "proposed"
+        }
+      ]
+    },
+    "Target": {
+      "description": "What a link leads to: exactly one of a piece, a family or a system.",
+      "oneOf": [
+        {
+          "description": "One named piece: the family prefix and its letter, `exmp`.",
+          "type": "object",
+          "properties": {
+            "piece": {
+              "type": "string",
+              "pattern": "^[a-z]{4}$"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "piece"
+          ]
+        },
+        {
+          "description": "A whole family, where the source names no piece: `cal`.",
+          "type": "object",
+          "properties": {
+            "family": {
+              "type": "string",
+              "pattern": "^[a-z]{3}$"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "family"
+          ]
+        },
+        {
+          "description": "Something that is not a family.",
+          "type": "object",
+          "properties": {
+            "system": {
+              "type": "string",
+              "pattern": "^[^\\s\\x00-\\x1f]([^\\x00-\\x1f]*[^\\s\\x00-\\x1f])?$"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "system"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+[package]
+name = "cst"
+version = "0.1.0"
+edition = "2024"
+description = "The studio family's root: the shape of its pieces and the links between them"
+publish = false
+
+[lib]
+name = "cst"
+path = "src/lib.rs"
+
+[[bin]]
+name = "cst"
+path = "src/main.rs"
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+
+[dependencies]
+cal = { git = "https://forge.corbet.ch/corbet-cal/cal.git", rev = "a284a32989f762c60effec9704469e8ddeecd315" }
+schemars = "1.2.3"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+toml = "1.2.3"
+
+[dev-dependencies]
+jsonschema = { version = "0.68.0", default-features = false }
+
+[lints.rust]
+unsafe_code = "forbid"

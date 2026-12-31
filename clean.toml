@@ -1,0 +1,4 @@
+# What the public copy holds. Not there: the CI files and the family's own links file below works/.
+folders = [".", "LICENSES", "conventions", "docs", "schema", "src", "tests"]
+types = [".gitignore", "json", "lock", "md", "rs", "toml", "LGPL-3.0-linking-exception.txt", "LGPL-3.0-only.txt", "LicenseRef-AllRightsReserved.txt"]
+works = ["works"]

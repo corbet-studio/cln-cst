@@ -1,0 +1,18 @@
+# An example links file in the shape of docs/CONVENTIONS.md:
+# `cst links --check conventions/examples/links.toml`. A family's own file is
+# works/links.toml, which the command reads when no file is named.
+
+contract = 1
+
+[[pieces]]
+letter = "h"
+links = [
+  { to = { family = "cal" }, passes = "an invitation opens a room", by = { standard = "iCalendar (RFC 5545)" }, state = "designed", source = "cst.md" },
+  { to = { family = "cal" }, passes = "a changed booking moves or closes its room", by = { event = "booking webhooks" }, state = "built", source = "cst.md", code = "csth: src/booking.rs" },
+]
+
+[[pieces]]
+letter = "k"
+links = [
+  { to = { system = "a key vault" }, passes = "the keys that sign room tokens", by = "open", state = "proposed", source = "design section 8" },
+]

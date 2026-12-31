@@ -1,0 +1,578 @@
+{
+  "form": "studio links",
+  "valid": [
+    {
+      "what": "one piece, one link with nothing decided about the mechanism",
+      "links": {
+        "contract": 1,
+        "pieces": [
+          {
+            "letter": "s",
+            "links": [
+              {
+                "to": {
+                  "piece": "exmp"
+                },
+                "passes": "shows and episodes",
+                "by": "open",
+                "state": "designed",
+                "source": "cst.md"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "what": "every target form, mechanism and state",
+      "links": {
+        "contract": 1,
+        "pieces": [
+          {
+            "letter": "h",
+            "links": [
+              {
+                "to": {
+                  "family": "cal"
+                },
+                "passes": "shows and episodes",
+                "by": {
+                  "standard": "JSCalendar (RFC 8984) through JMAP"
+                },
+                "state": "designed",
+                "source": "cst.md"
+              },
+              {
+                "to": {
+                  "family": "cal"
+                },
+                "passes": "shows and episodes",
+                "by": {
+                  "event": "calrs booking webhooks"
+                },
+                "state": "built",
+                "source": "cst.md",
+                "code": "csth: src/booking.rs"
+              },
+              {
+                "to": {
+                  "family": "cal"
+                },
+                "passes": "shows and episodes",
+                "by": {
+                  "operation": "calrs meeting webhook (webhook_auto)"
+                },
+                "state": "built",
+                "source": "cst.md",
+                "code": "csth: src/auto.rs"
+              }
+            ]
+          },
+          {
+            "letter": "k",
+            "links": [
+              {
+                "to": {
+                  "system": "a secrets store"
+                },
+                "passes": "shows and episodes",
+                "by": "open",
+                "state": "proposed",
+                "source": "design section 8"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "why": "a studio letter listed twice",
+      "refusedBySchema": false,
+      "links": {
+        "contract": 1,
+        "pieces": [
+          {
+            "letter": "s",
+            "links": [
+              {
+                "to": {
+                  "piece": "exmp"
+                },
+                "passes": "shows and episodes",
+                "by": "open",
+                "state": "designed",
+                "source": "cst.md"
+              }
+            ]
+          },
+          {
+            "letter": "s",
+            "links": [
+              {
+                "to": {
+                  "piece": "exmv"
+                },
+                "passes": "shows and episodes",
+                "by": "open",
+                "state": "designed",
+                "source": "cst.md"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "an unknown state",
+      "refusedBySchema": true,
+      "links": {
+        "contract": 1,
+        "pieces": [
+          {
+            "letter": "s",
+            "links": [
+              {
+                "to": {
+                  "piece": "exmp"
+                },
+                "passes": "shows and episodes",
+                "by": "open",
+                "state": "planned",
+                "source": "cst.md"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "an unknown source",
+      "refusedBySchema": true,
+      "links": {
+        "contract": 1,
+        "pieces": [
+          {
+            "letter": "s",
+            "links": [
+              {
+                "to": {
+                  "piece": "exmp"
+                },
+                "passes": "shows and episodes",
+                "by": "open",
+                "state": "designed",
+                "source": "a chat"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "another contract version",
+      "refusedBySchema": true,
+      "links": {
+        "contract": 2,
+        "pieces": [
+          {
+            "letter": "s",
+            "links": [
+              {
+                "to": {
+                  "piece": "exmp"
+                },
+                "passes": "shows and episodes",
+                "by": "open",
+                "state": "designed",
+                "source": "cst.md"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "no contract",
+      "refusedBySchema": true,
+      "links": {
+        "pieces": [
+          {
+            "letter": "s",
+            "links": [
+              {
+                "to": {
+                  "piece": "exmp"
+                },
+                "passes": "shows and episodes",
+                "by": "open",
+                "state": "designed",
+                "source": "cst.md"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "no piece",
+      "refusedBySchema": true,
+      "links": {
+        "contract": 1,
+        "pieces": []
+      }
+    },
+    {
+      "why": "a piece without a link",
+      "refusedBySchema": true,
+      "links": {
+        "contract": 1,
+        "pieces": [
+          {
+            "letter": "s",
+            "links": []
+          }
+        ]
+      }
+    },
+    {
+      "why": "a letter that is not one of a to z",
+      "refusedBySchema": true,
+      "links": {
+        "contract": 1,
+        "pieces": [
+          {
+            "letter": "S",
+            "links": [
+              {
+                "to": {
+                  "piece": "exmp"
+                },
+                "passes": "shows and episodes",
+                "by": "open",
+                "state": "designed",
+                "source": "cst.md"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "two letters",
+      "refusedBySchema": true,
+      "links": {
+        "contract": 1,
+        "pieces": [
+          {
+            "letter": "st",
+            "links": [
+              {
+                "to": {
+                  "piece": "exmp"
+                },
+                "passes": "shows and episodes",
+                "by": "open",
+                "state": "designed",
+                "source": "cst.md"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "an unknown key",
+      "refusedBySchema": true,
+      "links": {
+        "contract": 1,
+        "pieces": [
+          {
+            "letter": "s",
+            "links": [
+              {
+                "to": {
+                  "piece": "exmp"
+                },
+                "passes": "shows and episodes",
+                "by": "open",
+                "state": "designed",
+                "source": "cst.md",
+                "note": "x"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "a target with two forms",
+      "refusedBySchema": true,
+      "links": {
+        "contract": 1,
+        "pieces": [
+          {
+            "letter": "s",
+            "links": [
+              {
+                "to": {
+                  "piece": "exmp",
+                  "family": "exm"
+                },
+                "passes": "shows and episodes",
+                "by": "open",
+                "state": "designed",
+                "source": "cst.md"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "a piece name that is not four letters",
+      "refusedBySchema": true,
+      "links": {
+        "contract": 1,
+        "pieces": [
+          {
+            "letter": "s",
+            "links": [
+              {
+                "to": {
+                  "piece": "exm"
+                },
+                "passes": "shows and episodes",
+                "by": "open",
+                "state": "designed",
+                "source": "cst.md"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "a family name that is not three letters",
+      "refusedBySchema": true,
+      "links": {
+        "contract": 1,
+        "pieces": [
+          {
+            "letter": "s",
+            "links": [
+              {
+                "to": {
+                  "family": "exmp"
+                },
+                "passes": "shows and episodes",
+                "by": "open",
+                "state": "designed",
+                "source": "cst.md"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "a link of a piece to itself",
+      "refusedBySchema": false,
+      "links": {
+        "contract": 1,
+        "pieces": [
+          {
+            "letter": "s",
+            "links": [
+              {
+                "to": {
+                  "piece": "csts"
+                },
+                "passes": "shows and episodes",
+                "by": "open",
+                "state": "designed",
+                "source": "cst.md"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "an empty passes",
+      "refusedBySchema": true,
+      "links": {
+        "contract": 1,
+        "pieces": [
+          {
+            "letter": "s",
+            "links": [
+              {
+                "to": {
+                  "piece": "exmp"
+                },
+                "passes": "",
+                "by": "open",
+                "state": "designed",
+                "source": "cst.md"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "passes over two lines",
+      "refusedBySchema": true,
+      "links": {
+        "contract": 1,
+        "pieces": [
+          {
+            "letter": "s",
+            "links": [
+              {
+                "to": {
+                  "piece": "exmp"
+                },
+                "passes": "a\nb",
+                "by": "open",
+                "state": "designed",
+                "source": "cst.md"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "an empty mechanism",
+      "refusedBySchema": true,
+      "links": {
+        "contract": 1,
+        "pieces": [
+          {
+            "letter": "s",
+            "links": [
+              {
+                "to": {
+                  "piece": "exmp"
+                },
+                "passes": "shows and episodes",
+                "by": {
+                  "event": ""
+                },
+                "state": "designed",
+                "source": "cst.md"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "an unknown mechanism",
+      "refusedBySchema": true,
+      "links": {
+        "contract": 1,
+        "pieces": [
+          {
+            "letter": "s",
+            "links": [
+              {
+                "to": {
+                  "piece": "exmp"
+                },
+                "passes": "shows and episodes",
+                "by": {
+                  "carrier": "pigeon"
+                },
+                "state": "designed",
+                "source": "cst.md"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "a built link without its code",
+      "refusedBySchema": false,
+      "links": {
+        "contract": 1,
+        "pieces": [
+          {
+            "letter": "s",
+            "links": [
+              {
+                "to": {
+                  "piece": "exmp"
+                },
+                "passes": "shows and episodes",
+                "by": "open",
+                "state": "built",
+                "source": "cst.md"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "code on a link that is not built",
+      "refusedBySchema": false,
+      "links": {
+        "contract": 1,
+        "pieces": [
+          {
+            "letter": "s",
+            "links": [
+              {
+                "to": {
+                  "piece": "exmp"
+                },
+                "passes": "shows and episodes",
+                "by": "open",
+                "state": "designed",
+                "source": "cst.md",
+                "code": "src/lib.rs"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "why": "the same link twice",
+      "refusedBySchema": false,
+      "links": {
+        "contract": 1,
+        "pieces": [
+          {
+            "letter": "s",
+            "links": [
+              {
+                "to": {
+                  "piece": "exmp"
+                },
+                "passes": "shows and episodes",
+                "by": "open",
+                "state": "designed",
+                "source": "cst.md"
+              },
+              {
+                "to": {
+                  "piece": "exmp"
+                },
+                "passes": "shows and episodes",
+                "by": "open",
+                "state": "designed",
+                "source": "cst.md"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
